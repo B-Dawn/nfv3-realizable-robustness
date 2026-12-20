@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper and this software."
+title: "nfv3-realizable-robustness: code and results for 'Unstable Robustness Verdicts for NetFlow Intrusion Detectors under Realizable Evasion'"
+type: software
+license: MIT
+repository-code: "https://github.com/B-Dawn/nfv3-realizable-robustness"
+authors:
+  - family-names: Chen
+    given-names: Nanlei
+    orcid: "https://orcid.org/0009-0001-3538-2745"
+  - family-names: Ke
+    given-names: Xiaoyu
+    orcid: "https://orcid.org/0000-0002-8803-9238"
+  - family-names: Hui
+    given-names: Yifan
+    orcid: "https://orcid.org/0009-0008-5777-0707"
+  - family-names: Fang
+    given-names: Huangze
+    orcid: "https://orcid.org/0009-0004-5246-4269"
+  - family-names: Lu
+    given-names: Xuyan
+    orcid: "https://orcid.org/0009-0004-0838-9652"
+  - family-names: Lin
+    given-names: Qiulong
+    orcid: "https://orcid.org/0009-0000-5392-4475"

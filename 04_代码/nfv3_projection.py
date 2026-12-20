@@ -21,6 +21,8 @@ nfv3_projection.py
 不可改：PROTOCOL、L7_PROTO、全部反向（OUT_*、DST_TO_SRC_* 中非派生部分、SERVER_*、TCP_WIN_MAX_OUT、DURATION_OUT）、
         重传、DNS、FTP、ICMP 特征。
 """
+import os
+
 import numpy as np
 import pandas as pd
 
@@ -117,6 +119,15 @@ def apply_actions(orig: pd.DataFrame, act: dict, setting: str = "STRICT") -> pd.
             a, b = np.clip(a_raw, 1, 255), np.clip(b_raw, 1, 255)
             x["MIN_TTL"] = np.where(ch, np.minimum(a, b), o.MIN_TTL)
             x["MAX_TTL"] = np.where(ch, np.maximum(a, b), o.MAX_TTL)
+        # ---- 双向 TTL（UNSW）：MIN/MAX_TTL 同时覆盖服务器方向的包，攻击者只控制客户端 TTL。----
+        # 数据证据：UNSW 中无服务器包的流 MIN==MAX 占 98%，单客户端包+单服务器包的流 MIN!=MAX 占 100%；
+        # 攻击流的客户端 TTL 为较小值（254/62），服务器为较大值（255/63），故服务器 TTL 取原 MAX_TTL。
+        # 新 MIN = min(客户端最小, 服务器), 新 MAX = max(客户端最大, 服务器)。动作为空时恒等。
+        if os.environ.get("NFV3_BIDIR_TTL") == "1":
+            srv = o.OUT_PKTS.to_numpy() > 0
+            ts = o.MAX_TTL.to_numpy()
+            x["MIN_TTL"] = np.where(srv, np.minimum(x["MIN_TTL"], ts), x["MIN_TTL"])
+            x["MAX_TTL"] = np.where(srv, np.maximum(x["MAX_TTL"], ts), x["MAX_TTL"])
         # ---- A4 客户端窗口（仅 TCP；上限取 65535 与原值的较大者，兼容窗口缩放后的大值）----
         if "win_in" in act:
             w_raw = np.round(np.asarray(act["win_in"], float))

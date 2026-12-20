@@ -1,0 +1,44 @@
+{
+  "title": "nfv3-realizable-robustness: code and results for 'Unstable Robustness Verdicts for NetFlow Intrusion Detectors under Realizable Evasion'",
+  "upload_type": "software",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "Chen, Nanlei",
+      "orcid": "0009-0001-3538-2745",
+      "affiliation": "Yango University; Sogang University"
+    },
+    {
+      "name": "Ke, Xiaoyu",
+      "orcid": "0000-0002-8803-9238",
+      "affiliation": "Yango University"
+    },
+    {
+      "name": "Hui, Yifan",
+      "orcid": "0009-0008-5777-0707",
+      "affiliation": "Yango University"
+    },
+    {
+      "name": "Fang, Huangze",
+      "orcid": "0009-0004-5246-4269",
+      "affiliation": "Yango University"
+    },
+    {
+      "name": "Lu, Xuyan",
+      "orcid": "0009-0004-0838-9652",
+      "affiliation": "Yango University"
+    },
+    {
+      "name": "Lin, Qiulong",
+      "orcid": "0009-0000-5392-4475",
+      "affiliation": "Sogang University; Yango University"
+    }
+  ],
+  "keywords": [
+    "adversarial machine learning",
+    "network intrusion detection",
+    "NetFlow",
+    "robustness evaluation"
+  ],
+  "description": "Code, per-seed and per-flow results for the paper. Datasets are not redistributed; see README."
+}

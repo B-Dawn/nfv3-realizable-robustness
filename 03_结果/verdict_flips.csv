@@ -1,0 +1,19 @@
+,threshold,retraining,run,conservative,unconstrained,repair,any,any_realizable
+UNSW RF STRICT,False,False,False,False,True,False,True,False
+UNSW RF LOOSE,True,True,False,False,True,False,True,True
+UNSW XGB STRICT,False,False,False,False,True,False,True,False
+UNSW XGB LOOSE,True,True,True,False,True,True,True,True
+UNSW MLP STRICT,True,True,False,False,True,False,True,True
+UNSW MLP LOOSE,False,False,False,True,True,True,True,True
+CIC RF STRICT,True,False,False,False,True,False,True,True
+CIC RF LOOSE,True,True,True,False,True,False,True,True
+CIC XGB STRICT,True,True,True,True,True,False,True,True
+CIC XGB LOOSE,False,False,False,False,False,True,True,False
+CIC MLP STRICT,False,False,False,False,False,True,True,False
+CIC MLP LOOSE,False,False,False,False,False,True,True,False
+ToN RF STRICT,True,False,False,False,False,True,True,True
+ToN RF LOOSE,False,False,False,False,False,False,False,False
+ToN XGB STRICT,True,True,True,False,False,True,True,True
+ToN XGB LOOSE,False,False,False,False,False,True,True,False
+ToN MLP STRICT,False,False,False,False,False,True,True,False
+ToN MLP LOOSE,False,False,False,False,False,False,False,False
